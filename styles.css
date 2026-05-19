@@ -7,6 +7,7 @@
   --accent: #4f8cff;
   --accent-hover: #6ba0ff;
   --danger: #ff6b6b;
+  --success: #3dd68c;
   --radius: 12px;
   --shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
 }
@@ -33,7 +34,60 @@ body {
 }
 
 .header {
-  margin-bottom: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.study-mode,
+.build-type {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.mode-btn {
+  flex: 1;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.mode-btn:hover {
+  color: var(--text);
+  border-color: var(--muted);
+}
+
+.mode-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.hint {
+  margin: -0.5rem 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
 }
 
 .tabs {
@@ -269,4 +323,109 @@ body {
 .card-item-delete:hover {
   background: rgba(255, 107, 107, 0.1);
   border-color: var(--danger);
+}
+
+.quiz-prompt {
+  width: 100%;
+  min-height: 120px;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.quiz-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.quiz-choice {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.95rem;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.quiz-choice:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.quiz-choice:disabled {
+  cursor: default;
+}
+
+.quiz-choice.correct {
+  border-color: var(--success);
+  background: rgba(61, 214, 140, 0.12);
+}
+
+.quiz-choice.wrong {
+  border-color: var(--danger);
+  background: rgba(255, 107, 107, 0.12);
+}
+
+.quiz-choices-fieldset {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.quiz-choice-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.quiz-choice-input-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.quiz-choice-input-row input[type="radio"] {
+  flex-shrink: 0;
+  accent-color: var(--accent);
+}
+
+.quiz-choice-input {
+  flex: 1;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.quiz-choice-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.card-item-badge {
+  display: inline-block;
+  margin-bottom: 0.35rem;
+  padding: 0.15rem 0.45rem;
+  border-radius: 6px;
+  background: rgba(79, 140, 255, 0.15);
+  color: var(--accent);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }

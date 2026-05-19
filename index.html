@@ -21,11 +21,17 @@
 
       <main>
         <section id="study-view" class="view active" role="tabpanel">
+          <div class="study-mode" role="group" aria-label="Study mode">
+            <button type="button" class="mode-btn active" data-study-mode="flashcard">Flashcards</button>
+            <button type="button" class="mode-btn" data-study-mode="quiz">Quiz</button>
+          </div>
+
           <p id="empty-study" class="empty hidden">
-            No cards yet. Switch to <strong>Build</strong> to add your first flashcard.
+            No flashcards yet. Switch to <strong>Build</strong> to add some.
           </p>
-          <div id="study-area" class="study-area hidden">
-            <p class="progress" id="progress"></p>
+
+          <div id="flashcard-study" class="study-area hidden">
+            <p class="progress" id="flashcard-progress"></p>
             <button type="button" class="card" id="flashcard" aria-label="Flip card">
               <p class="card-text" id="card-text"></p>
             </button>
@@ -35,21 +41,54 @@
               <button type="button" class="btn primary" id="next-btn">Next</button>
             </div>
           </div>
+
+          <p id="empty-quiz" class="empty hidden">
+            No quiz questions yet. Switch to <strong>Build</strong> and add a multiple-choice question.
+          </p>
+
+          <div id="quiz-study" class="study-area hidden">
+            <p class="progress" id="quiz-progress"></p>
+            <div class="quiz-prompt">
+              <p class="card-text" id="quiz-question"></p>
+            </div>
+            <div class="quiz-choices" id="quiz-choices" role="group" aria-label="Answer choices"></div>
+            <div class="controls">
+              <button type="button" class="btn secondary" id="quiz-prev-btn">Previous</button>
+              <button type="button" class="btn primary" id="quiz-next-btn" disabled>Next</button>
+            </div>
+          </div>
         </section>
 
         <section id="build-view" class="view" role="tabpanel" hidden>
-          <form id="card-form" class="card-form">
+          <div class="build-type" role="group" aria-label="Card type">
+            <button type="button" class="mode-btn active" data-build-type="flashcard">Flashcard</button>
+            <button type="button" class="mode-btn" data-build-type="quiz">Quiz</button>
+          </div>
+
+          <form id="flashcard-form" class="card-form">
             <label>
               <textarea id="front-input" rows="3" required placeholder="Question or term" aria-label="Question or term"></textarea>
             </label>
             <label>
               <textarea id="back-input" rows="3" required placeholder="Answer or definition" aria-label="Answer or definition"></textarea>
             </label>
-            <button type="submit" class="btn primary">Add card</button>
+            <button type="submit" class="btn primary">Add flashcard</button>
           </form>
 
-          <ul id="card-list" class="card-list" aria-label="Your flashcards"></ul>
-          <p id="empty-build" class="empty">No cards yet. Add one above.</p>
+          <form id="quiz-form" class="card-form hidden">
+            <label>
+              <textarea id="quiz-question-input" rows="2" required placeholder="Question" aria-label="Question"></textarea>
+            </label>
+            <fieldset class="quiz-choices-fieldset">
+              <legend class="visually-hidden">Answer choices</legend>
+              <div id="quiz-choice-inputs" class="quiz-choice-inputs"></div>
+            </fieldset>
+            <p class="hint">Select the correct answer with the radio button.</p>
+            <button type="submit" class="btn primary">Add question</button>
+          </form>
+
+          <ul id="card-list" class="card-list" aria-label="Your deck"></ul>
+          <p id="empty-build" class="empty">Nothing in your deck yet. Add a flashcard or quiz question above.</p>
         </section>
       </main>
     </div>
