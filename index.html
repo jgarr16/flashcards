@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flashcards</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <h1>Flashcards</h1>
+        <nav class="tabs" role="tablist" aria-label="Main">
+          <button type="button" class="tab active" data-view="study" role="tab" aria-selected="true">
+            Study
+          </button>
+          <button type="button" class="tab" data-view="build" role="tab" aria-selected="false">
+            Build
+          </button>
+        </nav>
+      </header>
+
+      <main>
+        <section id="study-view" class="view active" role="tabpanel">
+          <p id="empty-study" class="empty hidden">
+            No cards yet. Switch to <strong>Build</strong> to add your first flashcard.
+          </p>
+          <div id="study-area" class="study-area hidden">
+            <p class="progress" id="progress"></p>
+            <button type="button" class="card" id="flashcard" aria-label="Flip card">
+              <span class="card-label">Front</span>
+              <p class="card-text" id="card-text"></p>
+            </button>
+            <div class="controls">
+              <button type="button" class="btn secondary" id="prev-btn">Previous</button>
+              <button type="button" class="btn secondary" id="flip-btn">Flip</button>
+              <button type="button" class="btn primary" id="next-btn">Next</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="build-view" class="view" role="tabpanel" hidden>
+          <form id="card-form" class="card-form">
+            <label>
+              Front
+              <textarea id="front-input" rows="3" required placeholder="Question or term"></textarea>
+            </label>
+            <label>
+              Back
+              <textarea id="back-input" rows="3" required placeholder="Answer or definition"></textarea>
+            </label>
+            <button type="submit" class="btn primary">Add card</button>
+          </form>
+
+          <ul id="card-list" class="card-list" aria-label="Your flashcards"></ul>
+          <p id="empty-build" class="empty">No cards yet. Add one above.</p>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
