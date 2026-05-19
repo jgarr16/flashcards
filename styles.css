@@ -33,14 +33,7 @@ body {
 }
 
 .header {
-  margin-bottom: 2rem;
-}
-
-.header h1 {
-  margin: 0 0 1rem;
-  font-size: 1.75rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  margin-bottom: 1.5rem;
 }
 
 .tabs {
@@ -120,22 +113,6 @@ body {
 
 .card:hover {
   border-color: var(--accent);
-}
-
-.card.flipped .card-label::after {
-  content: " (back)";
-}
-
-.card:not(.flipped) .card-label::after {
-  content: "";
-}
-
-.card-label {
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--muted);
-  margin-bottom: 0.75rem;
 }
 
 .card-text {

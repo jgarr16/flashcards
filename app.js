@@ -8,7 +8,6 @@ const studyArea = document.getElementById("study-area");
 const progress = document.getElementById("progress");
 const flashcard = document.getElementById("flashcard");
 const cardText = document.getElementById("card-text");
-const cardLabel = flashcard.querySelector(".card-label");
 const prevBtn = document.getElementById("prev-btn");
 const flipBtn = document.getElementById("flip-btn");
 const nextBtn = document.getElementById("next-btn");
@@ -63,7 +62,6 @@ function renderStudy() {
 function updateCardDisplay() {
   const card = cards[currentIndex];
   cardText.textContent = showingBack ? card.back : card.front;
-  cardLabel.textContent = showingBack ? "Back" : "Front";
   flashcard.classList.toggle("flipped", showingBack);
   progress.textContent = `Card ${currentIndex + 1} of ${cards.length}`;
   prevBtn.disabled = currentIndex === 0;

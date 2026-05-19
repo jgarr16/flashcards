@@ -9,7 +9,6 @@
   <body>
     <div class="app">
       <header class="header">
-        <h1>Flashcards</h1>
         <nav class="tabs" role="tablist" aria-label="Main">
           <button type="button" class="tab active" data-view="study" role="tab" aria-selected="true">
             Study
@@ -28,7 +27,6 @@
           <div id="study-area" class="study-area hidden">
             <p class="progress" id="progress"></p>
             <button type="button" class="card" id="flashcard" aria-label="Flip card">
-              <span class="card-label">Front</span>
               <p class="card-text" id="card-text"></p>
             </button>
             <div class="controls">
@@ -42,12 +40,10 @@
         <section id="build-view" class="view" role="tabpanel" hidden>
           <form id="card-form" class="card-form">
             <label>
-              Front
-              <textarea id="front-input" rows="3" required placeholder="Question or term"></textarea>
+              <textarea id="front-input" rows="3" required placeholder="Question or term" aria-label="Question or term"></textarea>
             </label>
             <label>
-              Back
-              <textarea id="back-input" rows="3" required placeholder="Answer or definition"></textarea>
+              <textarea id="back-input" rows="3" required placeholder="Answer or definition" aria-label="Answer or definition"></textarea>
             </label>
             <button type="submit" class="btn primary">Add card</button>
           </form>
