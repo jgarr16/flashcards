@@ -106,6 +106,8 @@ body {
   border-radius: var(--radius);
   background: var(--surface);
   box-shadow: var(--shadow);
+  color: var(--text);
+  font: inherit;
   cursor: pointer;
   text-align: center;
   transition: transform 0.2s, border-color 0.2s;
@@ -118,6 +120,7 @@ body {
 .card-text {
   margin: 0;
   font-size: 1.25rem;
+  color: inherit;
   white-space: pre-wrap;
   word-break: break-word;
 }
@@ -195,6 +198,11 @@ body {
 .card-form textarea:focus {
   outline: none;
   border-color: var(--accent);
+}
+
+.card-form textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
 }
 
 .card-list {
